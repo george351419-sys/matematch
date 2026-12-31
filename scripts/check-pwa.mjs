@@ -2,12 +2,12 @@
 import {spawn} from 'node:child_process';
 import {writeFile} from 'node:fs/promises';
 
-const URL_APP = 'http://127.0.0.1:4173/matematch/';
+const URL_APP = process.argv[2] || 'http://127.0.0.1:4173/matematch/';
 const PORT = 9333;
 const chrome = spawn('/usr/local/bin/chromium', [
   '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
   `--remote-debugging-port=${PORT}`, '--window-size=390,844',
-  '--user-data-dir=/tmp/cdp-profile', 'about:blank',
+  '--user-data-dir=/tmp/cdplive', 'about:blank',
 ], {stdio: 'ignore'});
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
