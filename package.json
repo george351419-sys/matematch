@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/build-pwa.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --import tsx --test tests/*.test.ts",
-    "deploy": "npm run build && node scripts/deploy-github-pages.mjs"
+    "deploy": "npm run build && node scripts/deploy-github-pages.mjs",
+    "icons": "python3 scripts/generate-icons.py"
   },
   "dependencies": {
     "react": "19.2.6",

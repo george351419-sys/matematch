@@ -1,0 +1,20 @@
+/* PWA 界面层：安装引导、新版本提示、离线提示。样式沿用站内纸感与酒红主色。 */
+.pwa-pill{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border:1px solid #d8d3c3;border-radius:999px;background:#fdfbf7e6;backdrop-filter:blur(8px);color:#713e47;font-size:12px;letter-spacing:.4px;box-shadow:0 10px 26px #3b2a2414;transition:transform .18s,box-shadow .18s}
+.pwa-pill:hover{transform:translateY(-1px);box-shadow:0 14px 30px #3b2a241f}
+.pwa-pill-icon{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#713e47;color:#f8f5ef;font-size:13px;line-height:1}
+.pwa-panel{position:fixed;right:18px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:61;width:min(320px,calc(100vw - 32px));padding:20px 20px 18px;border:1px solid #ddd7c6;border-radius:12px;background:#fdfbf7;box-shadow:0 22px 50px #3b2a2426;font-size:12px;line-height:1.9;color:#5f6459}
+.pwa-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-family:var(--serif);font-size:16px;color:#713e47}
+.pwa-panel-head button{border:0;background:none;color:#9a9484;font-size:20px;line-height:1;padding:0 2px}
+.pwa-panel ol{margin:0;padding-left:18px;display:grid;gap:7px}
+.pwa-panel p{margin:0}
+.pwa-panel-actions{display:flex;align-items:center;gap:14px;margin-top:16px}
+.pwa-primary{border:1px solid #713e47;background:#713e47;color:#fdfbf7;border-radius:6px;padding:9px 14px;font-size:12px}
+.pwa-ghost{border:0;background:none;color:#8b8d7e;font-size:12px;padding:9px 0}
+.pwa-update{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:62;display:flex;align-items:center;gap:14px;padding:11px 16px;border:1px solid #e0d8c4;border-radius:999px;background:#fbf4e8;color:#6f6449;font-size:12px;box-shadow:0 12px 28px #3b2a2418}
+.pwa-update p{margin:0}
+.pwa-update button{border:0;border-radius:999px;background:#713e47;color:#fdfbf7;font-size:12px;padding:6px 12px}
+.pwa-offline{position:fixed;left:0;right:0;top:0;z-index:63;padding:8px calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left));background:#f2eedf;border-bottom:1px solid #e4dec4;color:#75694b;font-size:11px;text-align:center;line-height:1.7}
+@media(max-width:680px){.pwa-pill{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:9px 14px 9px 10px;font-size:11px}.pwa-panel{right:14px;bottom:calc(64px + env(safe-area-inset-bottom));padding:18px 16px 16px}.pwa-update{font-size:11px;padding:9px 13px;gap:10px}}
+@media print{.pwa-pill,.pwa-panel,.pwa-update,.pwa-offline{display:none!important}}
+/* 独立窗口（已添加到桌面）时避开刘海与底部指示条 */
+@media all and (display-mode:standalone){.header{padding-top:env(safe-area-inset-top)}body{padding-bottom:env(safe-area-inset-bottom)}}

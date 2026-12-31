@@ -14,6 +14,18 @@
 - 明确区分本地基础报告、示例和 DeepSeek 解读；AI 失败、超时或取消时保留基础报告。
 - 下载 Markdown 报告、浏览器打印 / PDF、资料清除、响应式手机布局。
 - 显示传统命理参考总分、七维表格、双方感受、三条建议与总结；不是婚姻成功率或人格测量。每项融合八字与紫微，并展示分项依据；手机端评分与双方感受表改为纵向卡片。
+- 可添加到手机或电脑桌面作为 PWA：图标“合”字印、独立窗口、离线可排盘。
+
+## 添加到桌面（PWA）
+
+站点已补齐 Web App Manifest、Service Worker 与全套图标，支持在手机主屏幕或电脑桌面独立运行。
+
+- 入口文件：`public/manifest.webmanifest`、`public/sw.js`（构建时由 `scripts/build-pwa.mjs` 注入版本号与预缓存清单）、`src/pwa.tsx` + `src/pwa.css`（安装引导、新版本提示、离线状态条）。
+- 图标：`public/icons/` 下的 192/512、maskable 192/512、`apple-touch-icon.png`(180)、`favicon-32.png`。图形沿用“合”字印（深酒红底、细印章圈、衬线“合”），与站内 `mark.svg` 的两枚交叠卵形同源。改图后执行 `npm run icons`（`scripts/generate-icons.py`，需 Pillow 与 Noto Serif CJK）重新出图。
+- 缓存策略：预缓存应用外壳（HTML、打包后的 JS/CSS、图标、manifest），字体走 stale-while-revalidate；**所有 POST（AI 解读）与跨域接口请求都直连，不写入任何缓存**，出生资料不会留在磁盘。
+- 更新方式：每次构建的内容哈希生成新缓存版本，旧缓存于 activate 时清理；页面检测到 waiting 的 Worker 时弹出“合笺有新版本”，点“重新载入”后调用 `SKIP_WAITING` 并刷新。
+- 安装引导：Chromium 系走 `beforeinstallprompt` 的系统安装；iOS Safari 走“分享 → 添加到主屏幕”图文指引；右下角胶囊按钮可随时唤起，`display-mode: standalone` 下自动隐藏。
+- 验收：`npm run build && npx vite preview --port 4173`，另开终端跑 `node scripts/check-pwa.mjs`（无头 Chromium 经 CDP 检查 manifest、SW 注册、缓存清单、离线首屏、控制台错误并截图）。更换图标或 manifest 后需重新发布，旧版桌面图标才会刷新。
 
 ## 开发
 
